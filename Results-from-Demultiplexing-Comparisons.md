@@ -13,58 +13,20 @@ Identify which demultiplexing and doublet detection methods should be used for t
 |10x Chemistry	|V2|	V3|	V2	|V3|
 
 
+# Methods
 
-# Proposed Code
-souporcell
+All softwares were run per their suggested defaults as described by the developers:
+* Demuxlet
+* Freemuxlet
+* scSplit
+* Souporcell
+* Vireo
+* Scrublet
 
-#!/bin/bash
-
-##### Set up variables #####
-BAM=/path/to/bam.bam
-BARCODES=/path/to/barcodes.tsv
-FASTA=/path/to/reference_genome.fa
-T=<number of available cores to parallelize to>
-N=<number of individuals>
-OUT=/path/to/out/directory
-
-##### Change to a parent directory for all files to be run due to singularity requirements #####
-cd /path/to/parent/directory/for/all/files
-
-##### Run the souporcell pipeline #####
-singularity exec /path/to/souporcell.sif souporcell_pipeline.py -i $BAM -b $BARCODES -f $FASTA -t $T -o $OUT -k $N
+~12-15% doublet expected for each dataset based on number of cells loaded
 
 
+# Results
+## General Software Identification Characteristics 
+<img src="https://user-images.githubusercontent.com/44268007/76488400-71b92180-6479-11ea-810b-062ee0925658.png" width="100">
 
-demuxlet
-
-#!/bin/bash
-
-##### Set up variables #####
-BAM=/path/to/bam.bam
-BARCODES=/path/to/barcodes.tsv
-OUT=/path/to/out/directory
-SNP_IMPUTED=/path/to/imputed_SNP_genotype.vcf
-
-##### Run the popscle pileup of reference SNP locations #####
-popscle dsc-pileup --sam $BAM --vcf $SNP_IMPUTED --group-list $BARCODES --out $OUT/pileup
-popscle demuxlet --plp $OUT/pileup --vcf $SNP_IMPUTED --field GP --group-list $BARCODES --out $OUT/Imputed_demuxlet
-
-
-scrublet
-#!/bin/bash
-
-##### Set up variables #####
-SAMPLE=“sample_name”
-INPUTDIR=/path/to/10xoutput/filtered/matrices
-OUTPUT=/path/to/outdir/$SAMPLE
-VAR_PCTL=<variance percentile number [0,1] (default should be 0.85)>
-
-mkdir -p $OUTPUT
-
-##### Run Scrublet #####
-python /path/to/Scrublet.py $INPUTDIR $OUTPUT $VAR_PCTL
-
-
-
-
-**** Note with scrublet: the automatically-selected limit for doublets is not always perfect so it is important to look at the figures to ensure it is correct. The $VAR_PCTL can be altered to try to get a better limit or the limit can be set manually. Here is an example of a figure with a correctly set doublet limit, it should be in the trough between a bimodal distributionwhere you have a larger peak to the right in the simulated doublets and a larger peak to the left in the observed transcriptomes
