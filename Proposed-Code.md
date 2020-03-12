@@ -66,3 +66,5 @@
 
 
 **** Note with scrublet: the automatically-selected limit for doublets is not always perfect so it is important to look at the figures to ensure it is correct. The $VAR_PCTL can be altered to try to get a better limit or the limit can be set manually. Here is an example of a figure with a correctly set doublet limit, it should be in the trough between a bimodal distributionwhere you have a larger peak to the right in the simulated doublets and a larger peak to the left in the observed transcriptomes
+
+
