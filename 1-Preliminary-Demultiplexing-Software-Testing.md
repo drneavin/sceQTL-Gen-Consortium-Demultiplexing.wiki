@@ -17,6 +17,7 @@ Identify which demultiplexing and doublet detection methods should be used for t
 
 All softwares were run per their suggested defaults as described by the developers:
 * Demuxlet
+
 * Freemuxlet
 * scSplit
 * Souporcell
