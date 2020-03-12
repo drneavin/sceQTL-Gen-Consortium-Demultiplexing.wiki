@@ -2,17 +2,19 @@
 
 > Set up variables
 
-`BAM=/path/to/bam.bam`
+```
+BAM=/path/to/bam.bam
 
-`BARCODES=/path/to/barcodes.tsv`
+BARCODES=/path/to/barcodes.tsv
 
-`FASTA=/path/to/reference_genome.fa`
+FASTA=/path/to/reference_genome.fa
 
-`T=<number of available cores to parallelize to>`
+T=<number of available cores to parallelize to>
 
-`N=<number of individuals>`
+N=<number of individuals>
 
-`OUT=/path/to/out/directory`
+OUT=/path/to/out/directory
+```
 
 > Change to a parent directory for all files to be run due to singularity requirements
 
@@ -29,13 +31,15 @@
 ### demuxlet
 > Set up variables
 
-`BAM=/path/to/bam.bam`
+```
+BAM=/path/to/bam.bam
 
-`BARCODES=/path/to/barcodes.tsv`
+BARCODES=/path/to/barcodes.tsv
 
-`OUT=/path/to/out/directory`
+OUT=/path/to/out/directory
 
-`SNP_IMPUTED=/path/to/imputed_SNP_genotype.vcf`
+SNP_IMPUTED=/path/to/imputed_SNP_genotype.vcf
+```
 
 > Run the popscle pileup of reference SNP locations
 
@@ -47,16 +51,20 @@
 
 ### scrublet
 > Set up variables
+```
 
-`SAMPLE=“sample_name”`
+SAMPLE=“sample_name”
 
-`INPUTDIR=/path/to/10xoutput/filtered/matrices`
+INPUTDIR=/path/to/10xoutput/filtered/matrices
 
-`OUTPUT=/path/to/outdir/$SAMPLE`
+OUTPUT=/path/to/outdir/$SAMPLE
 
-`VAR_PCTL=<variance percentile number [0,1] (default is 0.85)>`
+VAR_PCTL=<variance percentile number [0,1] (default is 0.85)>
 
-`mkdir -p $OUTPUT`
+mkdir -p $OUTPUT
+```
+
+
 
 > Run Scrublet
 
