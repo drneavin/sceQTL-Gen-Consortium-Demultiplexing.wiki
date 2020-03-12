@@ -110,6 +110,7 @@ All softwares were run per their suggested defaults as described by the develope
 # Final Recommendation
 ## souporcell + demuxlet + scrublet
 * Use the union of the assignments for souporcell, demuxlet and scrublet for final cell assignments
+* Currently, we use R and identify those that are concordant between the softwares and identified as singlets by scrublet but are in the process of writing a wrapper that would be able to do this automatically
 
 ## Rational for using souporcell + demuxlet + scrublet
 * Scrublet will identify doublets of different cell types between the same individual which will not be identified with the SNP-based methods
