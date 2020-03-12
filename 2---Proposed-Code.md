@@ -18,8 +18,6 @@ singularity exec /path/to/souporcell.sif souporcell_pipeline.py -i $BAM -b $BARC
 
 
 
-***
-
 ### demuxlet
 
 ```
@@ -36,7 +34,7 @@ popscle dsc-pileup --sam $BAM --vcf $SNP_IMPUTED --group-list $BARCODES --out $O
 popscle demuxlet --plp $OUT/pileup --vcf $SNP_IMPUTED --field GP --group-list $BARCODES --out $OUT/Imputed_demuxlet
 ```
 
-***
+
 
 ### scrublet
 ```
@@ -52,6 +50,6 @@ python /path/to/Scrublet.py $INPUTDIR $OUTPUT $VAR_PCTL
 
 
 
-**** Note with scrublet: the automatically-selected limit for doublets is not always perfect so it is important to look at the figures to ensure it is correct. The $VAR_PCTL can be altered to try to get a better limit or the limit can be set manually. Here is an example of a figure with a correctly set doublet limit, it should be in the trough between a bimodal distributionwhere you have a larger peak to the right in the simulated doublets and a larger peak to the left in the observed transcriptomes
+**** Note with scrublet: the automatically-selected limit for doublets is not always perfect so it is important to look at the figures to ensure it is correct. The $VAR_PCTL can be altered to try to get a better limit or the limit can be set manually in the Scrublet.py script. Here is an example of a figure with the doublet limit correctly set, it should be in the trough between a bimodal distributionwhere you have a larger peak to the right in the simulated doublets and a larger peak to the left in the observed transcriptomes
 
 ![](https://user-images.githubusercontent.com/44268007/76488094-89dc7100-6478-11ea-9d76-ca7b419e7469.png)
