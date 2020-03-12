@@ -28,5 +28,17 @@ All softwares were run per their suggested defaults as described by the develope
 
 # Results
 ## General Software Identification Characteristics 
-<img src="https://user-images.githubusercontent.com/44268007/76488400-71b92180-6479-11ea-810b-062ee0925658.png" width="100">
+
+![combined_dinglet_doublet_proportion](https://user-images.githubusercontent.com/44268007/76489283-fb69ee80-647b-11ea-9b81-bd643c3947db.png)
+
+### Figure 1: Droplet Type Assignment Proportions for each software in each dataset.
+* Each dataset demonstrates unique characteristics
+* On average, vireo identifies more “unassigned” cells than the other softwares
+* On average, scSplit identifies less less doublets than the other softwares
+* The hashing data proportions of doublets, singlets and unassigned for the “Hashed PBMC” dataset is most similar to demuxlet and souporcell
+
+
+## Concordance of Droplet Assignments
+**.large[PBMCs; 22,387 Droplets, 14 Individuals]**
+![ONEK1K_Heatmaps](https://user-images.githubusercontent.com/44268007/76489387-53a0f080-647c-11ea-8bad-b2f22ccba914.png)
 
