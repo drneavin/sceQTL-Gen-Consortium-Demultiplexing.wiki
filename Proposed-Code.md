@@ -39,25 +39,28 @@
 
 > Run the popscle pileup of reference SNP locations
 
-popscle dsc-pileup --sam $BAM --vcf $SNP_IMPUTED --group-list $BARCODES --out $OUT/pileup
-popscle demuxlet --plp $OUT/pileup --vcf $SNP_IMPUTED --field GP --group-list $BARCODES --out $OUT/Imputed_demuxlet
+`popscle dsc-pileup --sam $BAM --vcf $SNP_IMPUTED --group-list $BARCODES --out $OUT/pileup`
+`popscle demuxlet --plp $OUT/pileup --vcf $SNP_IMPUTED --field GP --group-list $BARCODES --out $OUT/Imputed_demuxlet`
 
 
 ***
 
 ### scrublet
-#!/bin/bash
+> Set up variables
 
-> Set up variables #####
-SAMPLE=“sample_name”
-INPUTDIR=/path/to/10xoutput/filtered/matrices
-OUTPUT=/path/to/outdir/$SAMPLE
-VAR_PCTL=<variance percentile number [0,1] (default should be 0.85)>
+`SAMPLE=“sample_name”`
 
-mkdir -p $OUTPUT
+`INPUTDIR=/path/to/10xoutput/filtered/matrices`
 
-> ##### Run Scrublet #####
-python /path/to/Scrublet.py $INPUTDIR $OUTPUT $VAR_PCTL
+`OUTPUT=/path/to/outdir/$SAMPLE`
+
+`VAR_PCTL=<variance percentile number [0,1] (default is 0.85)>`
+
+`mkdir -p $OUTPUT`
+
+> Run Scrublet
+
+`python /path/to/Scrublet.py $INPUTDIR $OUTPUT $VAR_PCTL`
 
 
 
