@@ -116,12 +116,12 @@ All softwares were run per their suggested defaults as described by the develope
 * Scrublet will identify doublets of different cell types between the same individual which will not be identified with the SNP-based methods
 * Using at least two demultiplexing methods enhances the confidence in individual calling
 * Demuxlet and souporcell use very different cell assignment methods so convergence of these two methods will provide enhanced confidence in singlet and individual calling
-* Souporcell uses a cluster-based method
-* Demuxlet calculates the probability of doublet and singlet for each droplet 
+   * Souporcell uses a cluster-based method
+   * Demuxlet calculates the probability of doublet and singlet for each droplet 
 * Demuxlet will assign individual labels each cell and provides an easy way to assign individuals to cells/cell clusters
 * Higher confidence in individual and singlet assignments will decrease noise for downstream applications
-* Cell type prediction
-* Cell type-specific eQTLs
+   * Cell type prediction
+   * Cell type-specific eQTLs
 
 
 
