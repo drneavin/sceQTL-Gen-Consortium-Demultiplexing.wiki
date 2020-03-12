@@ -1,8 +1,7 @@
 ### souporcell
 
-#!/bin/bash
+> Set up variables
 
-> ###### Set up variables ######
 `BAM=/path/to/bam.bam`
 
 `BARCODES=/path/to/barcodes.tsv`
@@ -15,34 +14,41 @@
 
 `OUT=/path/to/out/directory`
 
-> #### Change to a parent directory for all files to be run due to singularity requirements ####
+> Change to a parent directory for all files to be run due to singularity requirements
 
 `cd /path/to/parent/directory/for/all/files`
 
-> ##### Run the souporcell pipeline #####
-singularity exec /path/to/souporcell.sif souporcell_pipeline.py -i $BAM -b $BARCODES -f $FASTA -t $T -o $OUT -k $N
+> Run the souporcell pipeline
+
+`singularity exec /path/to/souporcell.sif souporcell_pipeline.py -i $BAM -b $BARCODES -f $FASTA -t $T -o $OUT -k $N`
 
 
+
+***
 
 ### demuxlet
+> Set up variables
 
-#!/bin/bash
+`BAM=/path/to/bam.bam`
 
-> ##### Set up variables #####
-BAM=/path/to/bam.bam
-BARCODES=/path/to/barcodes.tsv
-OUT=/path/to/out/directory
-SNP_IMPUTED=/path/to/imputed_SNP_genotype.vcf
+`BARCODES=/path/to/barcodes.tsv`
 
-##### Run the popscle pileup of reference SNP locations #####
+`OUT=/path/to/out/directory`
+
+`SNP_IMPUTED=/path/to/imputed_SNP_genotype.vcf`
+
+> Run the popscle pileup of reference SNP locations
+
 popscle dsc-pileup --sam $BAM --vcf $SNP_IMPUTED --group-list $BARCODES --out $OUT/pileup
 popscle demuxlet --plp $OUT/pileup --vcf $SNP_IMPUTED --field GP --group-list $BARCODES --out $OUT/Imputed_demuxlet
 
 
+***
+
 ### scrublet
 #!/bin/bash
 
-> ##### Set up variables #####
+> Set up variables #####
 SAMPLE=“sample_name”
 INPUTDIR=/path/to/10xoutput/filtered/matrices
 OUTPUT=/path/to/outdir/$SAMPLE
