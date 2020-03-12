@@ -1,75 +1,54 @@
 ### souporcell
 
-> Set up variables
-
 ```
+##### Set up variables #####
 BAM=/path/to/bam.bam
-
 BARCODES=/path/to/barcodes.tsv
-
 FASTA=/path/to/reference_genome.fa
-
 T=<number of available cores to parallelize to>
-
 N=<number of individuals>
-
 OUT=/path/to/out/directory
+
+##### Change to a parent directory for all files to be run due to singularity requirements #####
+cd /path/to/parent/directory/for/all/files
+
+##### Run the souporcell pipeline #####
+singularity exec /path/to/souporcell.sif souporcell_pipeline.py -i $BAM -b $BARCODES -f $FASTA -t $T -o $OUT -k $N
 ```
-
-> Change to a parent directory for all files to be run due to singularity requirements
-
-`cd /path/to/parent/directory/for/all/files`
-
-> Run the souporcell pipeline
-
-`singularity exec /path/to/souporcell.sif souporcell_pipeline.py -i $BAM -b $BARCODES -f $FASTA -t $T -o $OUT -k $N`
 
 
 
 ***
 
 ### demuxlet
-> Set up variables
 
 ```
+##### Set up variables #####
 BAM=/path/to/bam.bam
-
 BARCODES=/path/to/barcodes.tsv
-
 OUT=/path/to/out/directory
-
 SNP_IMPUTED=/path/to/imputed_SNP_genotype.vcf
+
+##### Run the popscle pileup of reference SNP locations #####
+popscle dsc-pileup --sam $BAM --vcf $SNP_IMPUTED --group-list $BARCODES --out $OUT/pileup
+
+##### Run demuxlet with the popscle pileup of reference SNP locations #####
+popscle demuxlet --plp $OUT/pileup --vcf $SNP_IMPUTED --field GP --group-list $BARCODES --out $OUT/Imputed_demuxlet
 ```
-
-> Run the popscle pileup of reference SNP locations
-
-`popscle dsc-pileup --sam $BAM --vcf $SNP_IMPUTED --group-list $BARCODES --out $OUT/pileup`
-`popscle demuxlet --plp $OUT/pileup --vcf $SNP_IMPUTED --field GP --group-list $BARCODES --out $OUT/Imputed_demuxlet`
-
 
 ***
 
 ### scrublet
-> Set up variables
 ```
-
+##### Set up variables #####
 SAMPLE=“sample_name”
-
 INPUTDIR=/path/to/10xoutput/filtered/matrices
-
 OUTPUT=/path/to/outdir/$SAMPLE
-
 VAR_PCTL=<variance percentile number [0,1] (default is 0.85)>
 
-mkdir -p $OUTPUT
+##### Run Scrublet #####
+python /path/to/Scrublet.py $INPUTDIR $OUTPUT $VAR_PCTL
 ```
-
-
-
-> Run Scrublet
-
-`python /path/to/Scrublet.py $INPUTDIR $OUTPUT $VAR_PCTL`
-
 
 
 
