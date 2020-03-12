@@ -97,8 +97,29 @@ All softwares were run per their suggested defaults as described by the develope
 ![combined_singlet_proportion_sequential_scrublet](https://user-images.githubusercontent.com/44268007/76492074-64a13000-6483-11ea-9922-0f5db11b0141.png)
 
 
-Figure 8: The number of additional cells removed with using additional softwares including scrublet.
+#### Figure 8: The number of additional cells removed with using additional softwares including scrublet.
 * Scrublet adds about 5% accuracy for doublet removal
+
+# Conclusions
+* Each data set is unique and has its own characteristics
+* scSplit failed to identify some cell clusters for individuals in one of the datasets that had 14 unrelated individuals
+* While we have not shown this data here, vireo has also failed to identify one individual in a different dataset that we have previously worked with when all other softwares were able to consistently identify cells belonging to that individual
+* While we have not seen any issues with lack of identifying individuals for the other softwares, there is a possibility that this could happen with the other softwares as well. Therefore, using multiple softwares will help increase confidence in singlet calling and individual assignment 
+
+# Final Recommendation
+## souporcell + demuxlet + scrublet
+* Use the union of the assignments for souporcell, demuxlet and scrublet for final cell assignments
+
+## Rational for using souporcell + demuxlet + scrublet
+* Scrublet will identify doublets of different cell types between the same individual which will not be identified with the SNP-based methods
+* Using at least two demultiplexing methods enhances the confidence in individual calling
+* Demuxlet and souporcell use very different cell assignment methods so convergence of these two methods will provide enhanced confidence in singlet and individual calling
+* Souporcell uses a cluster-based method
+* Demuxlet calculates the probability of doublet and singlet for each droplet 
+* Demuxlet will assign individual labels each cell and provides an easy way to assign individuals to cells/cell clusters
+* Higher confidence in individual and singlet assignments will decrease noise for downstream applications
+* Cell type prediction
+* Cell type-specific eQTLs
 
 
 
