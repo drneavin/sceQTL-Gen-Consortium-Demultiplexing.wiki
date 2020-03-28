@@ -50,3 +50,15 @@
 
 
 # Detailed Steps #
+1. Preprocess per the recommendations of each of the softwares
+2. Identify the SNP identification correlation of each software
+   - Identify the proportion of SNPs that overlap in both softwares
+   - Identify the genotype call correlations for the common SNPs across each of the softwares
+3. Use just the SNPs identified by all softwares for identifying singlets and doublets
+4. Run all 78 pools with each SNP demultiplexing software using the SNPs identified in steps 1-3
+5. Select just the droplets identified as singlets by each of the softwares in each of the pools
+6. Use these droplets to simulate new pools
+   - Numbers ranging from 8 to 16 individuals per pool
+   - Simulate doublets by combining reads from two singlets
+      - 
+
