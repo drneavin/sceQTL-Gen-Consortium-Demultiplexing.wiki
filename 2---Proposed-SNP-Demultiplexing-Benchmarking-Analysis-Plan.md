@@ -66,7 +66,7 @@
    - numpy v1.18.2
    - scipy v1.4.1
    - pystan v2.17.1.0
-   - pyfaidx
+   - pyfaidx v0.5.8
 - freebayes v1.3.1
 - vartrix v1.1.3
 - souporcell v0.1.7
