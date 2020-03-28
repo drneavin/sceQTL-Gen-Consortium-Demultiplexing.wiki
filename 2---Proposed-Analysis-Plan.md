@@ -9,12 +9,10 @@
 * Singularity bucket built in Centos 7
 
 ## popscle (demuxlet and freemuxlet) ## 
-- popscle v1 (demuxlet v2 and freemuxlet v1)
 - htslib v1.10.2
-
+- popscle v1 (demuxlet v2 and freemuxlet v1)
 
 ## scSplit ## 
-- scSplit v1.0.4
 - python 3.6.8
 - htslib v1.10.2
 - samtools v1.10
@@ -22,10 +20,9 @@
 - freebayes v1.3.1
 - vcftools v0.1.16
 - PyVCF v0.6.8
-
+- scSplit v1.0.4
 
 ## souporcell ## 
-- souporcell v2
 - minimap2 v2.7
 - bedtools v2.29.2
 - htslib v1.10.2
@@ -41,8 +38,15 @@
    - pyfaidx
 - freebayes v1.3.1
 - vartrix v1.1.3
+- souporcell v0.1.7
 
 ## vireo ## 
+- python v3.6.8
+   - pysam v0.15.4
+   - scipy v1.4.1
+   - matplotlib v 3.2.1
+- cellSNP v
 - vireoSNP v0.3.1
+
 
 # Detailed Steps #
