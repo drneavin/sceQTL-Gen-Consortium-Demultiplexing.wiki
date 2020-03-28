@@ -56,9 +56,15 @@
    - Identify the genotype call correlations for the common SNPs across each of the softwares
 3. Use just the SNPs identified by all softwares for identifying singlets and doublets
 4. Run all 78 pools with each SNP demultiplexing software using the SNPs identified in steps 1-3
-5. Select just the droplets identified as singlets by each of the softwares in each of the pools
-6. Use these droplets to simulate new pools
-   - Numbers ranging from 8 to 16 individuals per pool
+5. Select just the droplets that were consistently identified as the same cell type and individual (if singlet) across all cell types
+   - Consistent doublets will be used to build a null distribution of UMIs observed per doublet for simulating doublets
+   - Droplets consistently identified as singlets by each of the softwares will be used for simulations
+6. Use the droplets consistently identified as singlets (from the same individual) to simulate new pools of individuals
+   - Ranging from 8 to 16 individuals per pool
+      - Use the 
+   - Randomly select a pool to use the proportions of cells identified from that for simulations
+   - Assume about equal proportions of cells from each pool
    - Simulate doublets by combining reads from two singlets
-      - 
+      - Assume a 50:50 distribution of reads from each individual for simplicity (long-term goal to investigate the impact of different ratios)
+   
 
