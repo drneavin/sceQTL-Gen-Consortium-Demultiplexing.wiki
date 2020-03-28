@@ -34,6 +34,7 @@
 9. Identify the accuracy of each software by itself at identifying true singlets and doublets
 10. Identify the accuracy of combinations of softwares at identifying true singlets and doublets
 
+# Future Analysis Goals - Not Needed to Select Softwares for Consortium Work #
 
 # Software and Dependency Versions #
 * Singularity bucket built in Centos 7
