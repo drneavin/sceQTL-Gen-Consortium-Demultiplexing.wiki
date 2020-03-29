@@ -11,10 +11,10 @@ Below is a table of the 5 SNP-based demultiplexing and doublet detection softwar
 
 | Software  | Pre-Processing | SNV Identification and Allele Counting | Demultiplex & Doublet Identification |
 | ------------- | ------------- |  ------------- | ------------- |
-| demuxlet |<ul><li>Requires vcf of reference SNPs</li><li>Requires vcf of SNP genotypes for pooled individuals</li></ul>|  Allele counts files at known SNP genotype locations in each cell | Calculates multiple probabilities for each droplet: <ul><li>Probability doublet </li><li>Probability singlet from each individual</li></ul>   |
-| freemuxlet | Requires vcf of reference SNPs | Allele counts files at predicted SNP genotype locations in each cell | ------------- |
-| scSplit | Requires vcf of reference SNPs |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each lo </li><li>Milk</li></ol>Allele counts file at known SNP genotype locations | ------------- |
-| souporcell | Requires vcf of reference SNPs |  ------------- | ------------- |
+| demuxlet |<ul><li>Requires vcf of reference SNPs</li><li>Requires vcf of SNP genotypes for pooled individuals</li></ul>|  Allele counts files at known SNP genotype locations in each droplet | Calculates multiple likelihoods for each droplet: <ul><li>Probability doublet </li><li>Probability singlet from each individual</li></ul>  and takes the higher negative log likelihood to assign droplet type |
+| freemuxlet | Requires vcf of reference SNPs | Allele counts files at predicted SNP genotype locations in each droplet | <ul><li>Cluster by SNP genotypes </li><li> Identify doublets </li></ul> |
+| scSplit | Requires vcf of reference SNPs |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each SNV location for each droplet </li></ol> | <ul><li>Cluster cells by genotypes</li><li> Identify doublets</li></ul> |
+| souporcell | Requires vcf of reference SNPs |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each SNV location for each droplet </li></ol>  | <ul><li>Cluster cells by genotypes</li><li> Identify doublets</li></ul> |
 | vireo | <ul><li>Requires vcf of reference SNPs</li><li>Optional vcf of SNP genotypes for pooled individuals</li></ul> |  ------------- | ------------- |
 
 # General Steps #
