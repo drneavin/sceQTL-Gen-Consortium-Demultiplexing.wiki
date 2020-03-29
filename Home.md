@@ -3,4 +3,4 @@ SNP-based demultiplexing enables cells from multiple (unrelated) individuals to 
 
 ![Demultiplexing_Diagram](https://user-images.githubusercontent.com/44268007/77846171-e6bd8280-71ff-11ea-8998-aff6e652caeb.png)
 
-The goal of this repository is to compare the accuracy of different SNP-based demultiplexing softwares and to identify
+The goal of this repository is to compare the accuracy of different SNP-based demultiplexing softwares and to identify the best software(s) to use for demultiplexing PBMCs for the sceQTL-Gen Consortium
