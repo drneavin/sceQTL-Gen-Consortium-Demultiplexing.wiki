@@ -18,9 +18,18 @@ Below is a table of the 5 SNP-based demultiplexing and doublet detection softwar
 | vireo | <ul><li>Requires vcf of reference SNPs</li><li>Optional vcf of SNP genotypes for pooled individuals</li></ul> |  Use cellSNP or vartrix (10x) to produce allele counts | <ul><li>Cluster cells by genotypes</li><li> Identify doublets</li></ul> |
 
 # General Steps #
+Below is a figure of the general steps which are explained in detail below the figure.
+
 ![Demultiplex_ONEK1K_Plan](https://user-images.githubusercontent.com/44268007/77714857-30567380-702e-11ea-8c0a-4ce5297ec568.png)
+1. The 78 pools of PBMCs from >1000 individuals from the ONEK1K project will be used as a basis for testing SNP-based demultiplexing software
+1. The pools will be processed and run per the instructions provided for each software
+1. The droplets identified as singlets (and belonging to the same individual) by all softwares will be selected 
+1. The common singlets will be used to simulate new pools of singlets and doublets
 
 # Detailed Steps #
+Below is a figure of the detailed steps which are explained in detail below the figure.
+![Demultiplex_ONEK1K_Plan_Detailed](https://user-images.githubusercontent.com/44268007/77863375-a4cb2580-726d-11ea-94a5-faf8f07e6700.png)
+
 1. Produce singularity images for the demultiplexing softwares that will be used - enables consistency
 1. Preprocess per the recommendations of each of the softwares
 1. Compare the SNPs identified by each of the different software preprocessing steps
@@ -62,7 +71,11 @@ Investigate the impact of the following situations on the ability of the softwar
 - Convert the allele matrices that are used as input for each of the softwares to formats that are used by the other softwares in order to assess the impact of the preprocessing steps
 
 # Software and Dependency Versions #
-* Singularity bucket built in Centos 7
+Singularity bucket built with
+```
+Bootstrap: docker
+From: conda/miniconda3
+```
 
 ## popscle (demuxlet and freemuxlet) ## 
 - htslib v1.10.2
@@ -126,5 +139,5 @@ Investigate the impact of the following situations on the ability of the softwar
    - pandas v1.0.3
    - annoy v1.16.3
    - umap-learn v0.3.10
-   - scrubelt v1 (? installed on 29 March,2020)
+   - scrubelt v1 (? installed on 29 March, 2020)
  
