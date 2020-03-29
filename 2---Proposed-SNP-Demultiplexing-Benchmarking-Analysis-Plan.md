@@ -6,7 +6,7 @@
 # Demultiplexing Softwares #
 | Software  | Pre-Processing | SNV Identification and Allele Counting | Demultiplex & Doublet Identification |
 | ------------- | ------------- |  ------------- | ------------- |
-| demuxlet | ------------- |  ------------- | ------------- |
+| demuxlet |<ul><li>Requires vcf of reference SNPs</li><li>Requires vcf of SNP genotypes for pooled individuals</li></ul>|  Allele counts file at known SNP genotype locations | Calculates multiple probabilities for each droplet: <ul><li>Probability doublet </li><li>Probability singlet from each individual</li></ul>   |
 | freemuxlet | ------------- |  ------------- | ------------- |
 | scSplit | ------------- |  ------------- | ------------- |
 | souporcell | ------------- |  ------------- | ------------- |
