@@ -3,31 +3,36 @@
 2. Identify the combinations of SNP demultiplexing softwares that provide the most accuracy in identifying singlets and doublets
 3. Design and provide software for running final selected method
 
-# Demultiplexing Softwares #
+# SNP-based Demultiplexing and Doublet Detection Softwares #
+Below is a table of the 5 SNP-based demultiplexing and doublet detection softwares currently available as well as the input similarities and differences at the three major steps that are used in all softwares:
+- Pre-processing
+- SNV Identification and Allele Counting
+- Demultiplex and Doublet Identification
+
 | Software  | Pre-Processing | SNV Identification and Allele Counting | Demultiplex & Doublet Identification |
 | ------------- | ------------- |  ------------- | ------------- |
-| demuxlet |<ul><li>Requires vcf of reference SNPs</li><li>Requires vcf of SNP genotypes for pooled individuals</li></ul>|  Allele counts file at known SNP genotype locations | Calculates multiple probabilities for each droplet: <ul><li>Probability doublet </li><li>Probability singlet from each individual</li></ul>   |
-| freemuxlet | ------------- |  ------------- | ------------- |
-| scSplit | ------------- |  ------------- | ------------- |
-| souporcell | ------------- |  ------------- | ------------- |
-| vireo | ------------- |  ------------- | ------------- |
+| demuxlet |<ul><li>Requires vcf of reference SNPs</li><li>Requires vcf of SNP genotypes for pooled individuals</li></ul>|  Allele counts files at known SNP genotype locations in each cell | Calculates multiple probabilities for each droplet: <ul><li>Probability doublet </li><li>Probability singlet from each individual</li></ul>   |
+| freemuxlet | Requires vcf of reference SNPs | Allele counts files at predicted SNP genotype locations in each cell | ------------- |
+| scSplit | Requires vcf of reference SNPs |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each lo </li><li>Milk</li></ol>Allele counts file at known SNP genotype locations | ------------- |
+| souporcell | Requires vcf of reference SNPs |  ------------- | ------------- |
+| vireo | <ul><li>Requires vcf of reference SNPs</li><li>Optional vcf of SNP genotypes for pooled individuals</li></ul> |  ------------- | ------------- |
 
 # General Steps #
 ![Demultiplex_ONEK1K_Plan](https://user-images.githubusercontent.com/44268007/77714857-30567380-702e-11ea-8c0a-4ce5297ec568.png)
 
 # Detailed Steps #
 1. Produce singularity images for the demultiplexing softwares that will be used - enables consistency
-2. Preprocess per the recommendations of each of the softwares
-3. Identify the SNP identification correlation of each software
+1. Preprocess per the recommendations of each of the softwares
+1. Identify the SNP identification correlation of each software
    - Identify the proportion of SNPs that overlap in both softwares
    - Identify the genotype call correlations for the common SNPs across each of the softwares
    - Compare the SNP genotype calls to the genotyped calls
-4. Use just the SNPs identified by all softwares for identifying singlets and doublets
-5. Run all 78 pools with each SNP demultiplexing software using the SNPs identified in steps 2-4
-6. Select just the droplets that were consistently identified as the same cell type and individual (if singlet) across all cell types
+1. Use just the SNPs identified by all softwares for identifying singlets and doublets
+1. Run all 78 pools with each SNP demultiplexing software using the SNPs identified in steps 2-4
+1. Select just the droplets that were consistently identified as the same cell type and individual (if singlet) across all cell types
    - Consistent doublets will be used to build a null distribution of UMIs observed per doublet for simulating doublets
    - Droplets consistently identified as singlets by each of the softwares will be used for simulations
-7. Use the droplets consistently identified as singlets (from the same individual) to simulate new pools of individuals
+1. Use the droplets consistently identified as singlets (from the same individual) to simulate new pools of individuals
    - Aim for 100 simulations (to start and can expand as needed) 
       - Ranging from 8 to 16 individuals per pool
          - 50% to be 12 individuals
@@ -35,15 +40,15 @@
          - 15% to be 6 individuals
    - Simulate doublets by combining reads from two singlets at expected proportions
       - Assume a 50:50 distribution of reads from each individual for simplicity (long-term goal to investigate the impact of different ratios)
-8. Run the preprocessing for each of the softwares
+1. Run the preprocessing for each of the softwares
    - Compare the SNPs identified, and SNP genotype calls across the softwares
-9. Run each of the softwares on each of the simulations (including scrublet for identification of doublets based on transcriptomes)
+1. Run each of the softwares on each of the simulations (including scrublet for identification of doublets based on transcriptomes)
    - Use the recommended preprocessed input 
    - Also run with just the SNPs that were identified by all softwares
    - Long-term goal: convert the allele count pileup files into file formats that can be used by the other softwares
-10. Identify the accuracy of each software by itself at identifying true singlets and doublets
-11. Identify the accuracy of combinations of softwares at identifying true singlets and doublets
-12. Build a software tool that will run each of the softwares and output both results from each and a summary result of the software tools run indicating the singlets, individual assignments and doublets
+1. Identify the accuracy of each software by itself at identifying true singlets and doublets
+1. Identify the accuracy of combinations of softwares at identifying true singlets and doublets
+1. Build a software tool that will run each of the softwares and output both results from each and a summary result of the software tools run indicating the singlets, individual assignments and doublets
    - Default of tool will be to run the tools selected (based on results from steps 9-11)
    - Long term goal: Will include options to run selected softwares of interest and output results from each and a summary of the software tools run
 
