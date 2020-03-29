@@ -31,7 +31,7 @@ Below is a figure of the detailed steps which are explained in detail below the 
 ![Demultiplex_ONEK1K_Plan_Detailed](https://user-images.githubusercontent.com/44268007/77863375-a4cb2580-726d-11ea-94a5-faf8f07e6700.png)
 
 1. Produce singularity images for the demultiplexing softwares that will be used - enables consistency
-1. Preprocess per the recommendations of each of the softwares
+1. Preprocess the ONEK1K pools per recommendations of each of the softwares - hg38 ONLY
 1. Compare the SNPs identified by each of the different software preprocessing steps
    - Identify the proportion of SNPs that overlap in both softwares
    - Identify the genotype call correlations for the common SNPs across each of the softwares
