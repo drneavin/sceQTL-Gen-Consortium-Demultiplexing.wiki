@@ -7,17 +7,18 @@
 ![Demultiplex_ONEK1K_Plan](https://user-images.githubusercontent.com/44268007/77714857-30567380-702e-11ea-8c0a-4ce5297ec568.png)
 
 # Detailed Steps #
-1. Preprocess per the recommendations of each of the softwares
-2. Identify the SNP identification correlation of each software
+1. Produce singularity images for the demultiplexing softwares that will be used
+2. Preprocess per the recommendations of each of the softwares
+3. Identify the SNP identification correlation of each software
    - Identify the proportion of SNPs that overlap in both softwares
    - Identify the genotype call correlations for the common SNPs across each of the softwares
    - Compare the SNP genotype calls to the genotyped calls
-3. Use just the SNPs identified by all softwares for identifying singlets and doublets
-4. Run all 78 pools with each SNP demultiplexing software using the SNPs identified in steps 1-3
-5. Select just the droplets that were consistently identified as the same cell type and individual (if singlet) across all cell types
+4. Use just the SNPs identified by all softwares for identifying singlets and doublets
+5. Run all 78 pools with each SNP demultiplexing software using the SNPs identified in steps 2-4
+6. Select just the droplets that were consistently identified as the same cell type and individual (if singlet) across all cell types
    - Consistent doublets will be used to build a null distribution of UMIs observed per doublet for simulating doublets
    - Droplets consistently identified as singlets by each of the softwares will be used for simulations
-6. Use the droplets consistently identified as singlets (from the same individual) to simulate new pools of individuals
+7. Use the droplets consistently identified as singlets (from the same individual) to simulate new pools of individuals
    - Aim for 100 simulations (to start and can expand as needed) 
       - Ranging from 8 to 16 individuals per pool
          - 50% to be 12 individuals
@@ -25,16 +26,27 @@
          - 15% to be 6 individuals
    - Simulate doublets by combining reads from two singlets at expected proportions
       - Assume a 50:50 distribution of reads from each individual for simplicity (long-term goal to investigate the impact of different ratios)
-7. Run the preprocessing for each of the softwares
+8. Run the preprocessing for each of the softwares
    - Compare the SNPs identified, and SNP genotype calls across the softwares
-8. Run each of the softwares on each of the simulations
+9. Run each of the softwares on each of the simulations (including scrublet for identification of doublets based on transcriptomes)
    - Use the recommended preprocessed input 
    - Also run with just the SNPs that were identified by all softwares
    - Long-term goal: convert the allele count pileup files into file formats that can be used by the other softwares
-9. Identify the accuracy of each software by itself at identifying true singlets and doublets
-10. Identify the accuracy of combinations of softwares at identifying true singlets and doublets
+10. Identify the accuracy of each software by itself at identifying true singlets and doublets
+11. Identify the accuracy of combinations of softwares at identifying true singlets and doublets
+12. Build a software tool that will run each of the softwares and output both results from each and a summary result of the software tools run indicating the singlets, individual assignments and doublets
+   - Default of tool will be to run the tools selected (based on results from steps 9-11)
+   - Long term goal: Will include options to run selected softwares of interest and output results from each and a summary of the software tools run
+
 
 # Future Analysis Goals - Not Needed to Select Softwares for Consortium Work #
+These are additional situations and variables that we would like to investigate but will not be required for making a decision about the most appropriate software(s) to be used for identifying singlets, doublet and assigning cells to individuals.
+
+
+Investigate the impact of the following situations on the ability of the softwares to effectively identify doublets, singlets and assign cells to individuals:
+- Different ratios of RNA from two individuals in doublets
+- Unequal proportions of cells from each individual (ie only 100 cells from one individual but ~2000 from each of the other individuals in the pool)
+- Convert the allele matrices that are used as input for each of the softwares to formats that are used by the other softwares in order to assess the impact of the preprocessing steps
 
 # Software and Dependency Versions #
 * Singularity bucket built in Centos 7
@@ -44,14 +56,22 @@
 - popscle v1 (demuxlet v2 and freemuxlet v1)
 
 ## scSplit ## 
-- python 3.6.8
 - htslib v1.10.2
 - samtools v1.10
 - bcftools v1.10.2
 - freebayes v1.3.1
 - vcftools v0.1.16
-- PyVCF v0.6.8
-- scSplit v1.0.4
+- python 3.6.8
+   - pandas v1.0.3
+   - cython v0.29.16
+   - numpy v1.18.2
+   - pysam v0.15.4
+   - PyVCF v0.6.8
+   - scikit-learn v0.22.2.post1
+   - scipy v1.4.1
+   - matplotlib v3.2.1
+   - scSplit v1.0.4
+
 
 ## souporcell ## 
 - minimap2 v2.7
@@ -67,6 +87,7 @@
    - scipy v1.4.1
    - pystan v2.17.1.0
    - pyfaidx v0.5.8
+   - cython v0.29.16
 - freebayes v1.3.1
 - vartrix v1.1.3
 - souporcell v0.1.7
@@ -75,7 +96,22 @@
 - python v3.6.8
    - pysam v0.15.4
    - scipy v1.4.1
-   - matplotlib v 3.2.1
+   - matplotlib v3.2.1
+   - cython v0.29.16
 - cellSNP v0.1.7
 - vireoSNP v0.3.1
 
+## scrublet ##
+- python v3.6.8
+   - cython v0.29.16
+   - numpy v1.18.2
+   - scipy v1.4.1
+   - scikit-learn v0.22.2.post1
+   - scikit-image 0.16.2
+   - matplotlib v3.2.1
+   - numba v0.48.0
+   - pandas v1.0.3
+   - annoy v1.16.3
+   - umap-learn v0.3.10
+   - scrubelt v1 (? installed on 29 March,2020)
+ 
