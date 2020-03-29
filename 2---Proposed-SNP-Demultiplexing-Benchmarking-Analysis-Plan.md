@@ -3,11 +3,20 @@
 2. Identify the combinations of SNP demultiplexing softwares that provide the most accuracy in identifying singlets and doublets
 3. Design and provide software for running final selected method
 
+# Demultiplexing Softwares #
+| Software  | Pre-Processing | SNV Identification and Allele Counting | Demultiplex & Doublet Identification |
+| ------------- | ------------- |  ------------- | ------------- |
+| demuxlet | ------------- |  ------------- | ------------- |
+| freemuxlet | ------------- |  ------------- | ------------- |
+| scSplit | ------------- |  ------------- | ------------- |
+| souporcell | ------------- |  ------------- | ------------- |
+| vireo | ------------- |  ------------- | ------------- |
+
 # General Steps #
 ![Demultiplex_ONEK1K_Plan](https://user-images.githubusercontent.com/44268007/77714857-30567380-702e-11ea-8c0a-4ce5297ec568.png)
 
 # Detailed Steps #
-1. Produce singularity images for the demultiplexing softwares that will be used
+1. Produce singularity images for the demultiplexing softwares that will be used - enables consistency
 2. Preprocess per the recommendations of each of the softwares
 3. Identify the SNP identification correlation of each software
    - Identify the proportion of SNPs that overlap in both softwares
