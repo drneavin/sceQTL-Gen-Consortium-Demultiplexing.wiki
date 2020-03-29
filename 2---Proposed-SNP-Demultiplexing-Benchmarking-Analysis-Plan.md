@@ -15,7 +15,7 @@ Below is a table of the 5 SNP-based demultiplexing and doublet detection softwar
 | freemuxlet | Requires vcf of reference SNPs | Allele counts files at predicted SNP genotype locations in each droplet | <ul><li>Cluster by SNP genotypes </li><li> Identify doublets </li></ul> |
 | scSplit | Requires vcf of reference SNPs |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each SNV location for each droplet </li></ol> | <ul><li>Cluster cells by genotypes</li><li> Identify doublets</li></ul> |
 | souporcell | Requires vcf of reference SNPs |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each SNV location for each droplet </li></ol>  | <ul><li>Cluster cells by genotypes</li><li> Identify doublets</li></ul> |
-| vireo | <ul><li>Requires vcf of reference SNPs</li><li>Optional vcf of SNP genotypes for pooled individuals</li></ul> |  ------------- | ------------- |
+| vireo | <ul><li>Requires vcf of reference SNPs</li><li>Optional vcf of SNP genotypes for pooled individuals</li></ul> |  Use cellSNP or vartrix (10x) to produce allele counts | <ul><li>Cluster cells by genotypes</li><li> Identify doublets</li></ul> |
 
 # General Steps #
 ![Demultiplex_ONEK1K_Plan](https://user-images.githubusercontent.com/44268007/77714857-30567380-702e-11ea-8c0a-4ce5297ec568.png)
