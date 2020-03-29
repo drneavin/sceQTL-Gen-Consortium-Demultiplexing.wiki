@@ -13,7 +13,7 @@ Below is a table of the 5 SNP-based demultiplexing and doublet detection softwar
 | ------------- | ------------- |  ------------- | ------------- |
 | demuxlet |<ul><li>Requires vcf of reference SNPs</li><li>Requires vcf of SNP genotypes for pooled individuals</li></ul>|  Allele counts files at known SNP genotype locations in each droplet | Calculates multiple likelihoods for each droplet: <ul><li>Probability doublet </li><li>Probability singlet from each individual</li></ul>  and takes the higher negative log likelihood to assign droplet type |
 | freemuxlet | Requires vcf of reference SNPs | Allele counts files at predicted SNP genotype locations in each droplet | <ul><li>Cluster by SNP genotypes </li><li> Identify doublets </li></ul> |
-| scSplit | Requires vcf of reference SNPs |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each SNV location for each droplet </li></ol> | <ul><li>Cluster cells by genotypes</li><li> Identify doublets as another cluster</li></ul> |
+| scSplit |  <ul><li>Remap with minimap</li><li> Requires vcf of reference SNPs</li></ul> |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each SNV location for each droplet </li></ol> | <ul><li>Cluster cells by genotypes</li><li> Identify doublets as another cluster</li></ul> |
 | souporcell | Requires vcf of reference SNPs |  <ol type="1"><li>Use freebayes to identify SNV locations</li><li>Use scSplit script to count alleles at each SNV location for each droplet </li></ol>  | <ul><li>Cluster cells by genotypes that have values in >90% of cells</li><li> Identify doublets</li></ul> |
 | vireo | <ul><li>Requires vcf of reference SNPs</li><li>Optional vcf of SNP genotypes for pooled individuals</li></ul> |  Use cellSNP or vartrix (10x) to produce allele counts | <ul><li>Cluster cells by genotypes</li><li> Identify doublets</li></ul> |
 
@@ -23,13 +23,12 @@ Below is a table of the 5 SNP-based demultiplexing and doublet detection softwar
 # Detailed Steps #
 1. Produce singularity images for the demultiplexing softwares that will be used - enables consistency
 1. Preprocess per the recommendations of each of the softwares
-1. Identify the SNP identification correlation of each software
+1. Compare the SNPs identified by each of the different software preprocessing steps
    - Identify the proportion of SNPs that overlap in both softwares
    - Identify the genotype call correlations for the common SNPs across each of the softwares
-   - Compare the SNP genotype calls to the genotyped calls
 1. Use just the SNPs identified by all softwares for identifying singlets and doublets
 1. Run all 78 pools with each SNP demultiplexing software using the SNPs identified in steps 2-4
-1. Select just the droplets that were consistently identified as the same cell type and individual (if singlet) across all cell types
+1. Select just the droplets that were consistently identified as singlet or doublet and individual (if singlet) 
    - Consistent doublets will be used to build a null distribution of UMIs observed per doublet for simulating doublets
    - Droplets consistently identified as singlets by each of the softwares will be used for simulations
 1. Use the droplets consistently identified as singlets (from the same individual) to simulate new pools of individuals
@@ -37,7 +36,7 @@ Below is a table of the 5 SNP-based demultiplexing and doublet detection softwar
       - Ranging from 8 to 16 individuals per pool
          - 50% to be 12 individuals
          - 35% to be 8 individuals
-         - 15% to be 6 individuals
+         - 15% to be 16 individuals
    - Simulate doublets by combining reads from two singlets at expected proportions
       - Assume a 50:50 distribution of reads from each individual for simplicity (long-term goal to investigate the impact of different ratios)
 1. Run the preprocessing for each of the softwares
