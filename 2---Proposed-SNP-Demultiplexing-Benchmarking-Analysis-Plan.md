@@ -69,6 +69,13 @@ Investigate the impact of the following situations on the ability of the softwar
 - Different ratios of RNA from two individuals in doublets
 - Unequal proportions of cells from each individual (ie only 100 cells from one individual but ~2000 from each of the other individuals in the pool)
 - Convert the allele matrices that are used as input for each of the softwares to formats that are used by the other softwares in order to assess the impact of the preprocessing steps
+- Assess potential reasons for failed singlet/doublet identification
+   - % Mt
+   - % Rb
+   - UMIs
+   - Gene Counts
+- Assess impact of relatedness of individuals on ability to demultiplex
+
 
 # Software and Dependency Versions #
 Singularity bucket built with
