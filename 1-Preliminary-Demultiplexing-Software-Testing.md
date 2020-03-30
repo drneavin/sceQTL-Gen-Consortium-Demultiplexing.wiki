@@ -106,7 +106,7 @@ All softwares were run per their suggested defaults as described by the develope
 * scSplit failed to identify some cell clusters for individuals in one of the datasets that had 14 unrelated individuals
 * While we have not shown this data here, vireo has also failed to identify one individual in a different dataset that we have previously worked with when all other softwares were able to consistently identify cells belonging to that individual
 * While we have not seen any issues with lack of identifying individuals for the other softwares, there is a possibility that this could happen with the other softwares as well. Therefore, using multiple softwares will help increase confidence in singlet calling and individual assignment 
-
+<!---
 # Final Recommendation
 ## souporcell + demuxlet + scrublet
 * Use the intersection of the assignments for souporcell, demuxlet and scrublet for final cell assignments
@@ -122,6 +122,6 @@ All softwares were run per their suggested defaults as described by the develope
 * Higher confidence in individual and singlet assignments will decrease noise for downstream applications
    * Cell type prediction
    * Cell type-specific eQTLs
-
+--->
 
 
